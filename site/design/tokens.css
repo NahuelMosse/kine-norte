@@ -1,0 +1,46 @@
+@font-face { font-family: "Fredoka"; src: url("../assets/fonts/fredoka.woff2") format("woff2"); font-weight: 300 700; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Rosario"; src: url("../assets/fonts/rosario.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+
+:root {
+  /* the yellow belongs to the photographed wall; the page speaks in the other three */
+  --wall: #f4b202;
+  --pine: #0e3b2c;
+  --tape: #d4146a;
+  --plaster: #f2f4ee;
+
+  --display: "Fredoka", "Arial Rounded MT Bold", sans-serif;
+  --text: "Rosario", "Trebuchet MS", sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 96px; --s8: 144px;
+  --margin: 20px;
+
+  --t-hero: 112px;
+  --t-poster: 68px;
+  --t-title: clamp(38px, 11.2vw, 56px);
+  --t-step: 34px;
+  --t-say: 24px;
+  --t-action: 22px;
+  --t-body: 18px;
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --press: 100ms;
+  --fast: 160ms;
+  --mid: 320ms;
+  --slow: 640ms;
+  --arrive: 1000ms;
+}
+@media (min-width: 700px) {
+  :root { --margin: 40px; --t-hero: clamp(124px, 17.4vw, 172px); --t-poster: 104px; --t-title: 76px; }
+}
+@media (min-width: 1000px) {
+  :root {
+    --margin: clamp(40px, 3.9vw, 88px);
+    --t-hero: clamp(130px, min(14.4vw, 25vh), 280px);
+    --t-poster: clamp(84px, 8.8vw, 176px);
+    --t-title: clamp(68px, 6.7vw, 124px);
+    --t-step: clamp(36px, 3.05vw, 56px);
+    --t-say: clamp(28px, 2.45vw, 44px);
+    --t-action: clamp(22px, 1.7vw, 30px);
+    --t-body: clamp(18px, 1.4vw, 24px);
+  }
+}
