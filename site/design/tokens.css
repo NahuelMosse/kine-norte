@@ -34,13 +34,15 @@
 }
 @media (min-width: 1000px) {
   :root {
+    /* sizes follow the smaller of the screen's two sides, so a section fits a wide, low monitor */
+    --u: min(1vw, 1.78svh);
     --margin: clamp(40px, 3.9vw, 88px);
     --t-hero: clamp(130px, min(14.4vw, 25vh), 280px);
-    --t-poster: clamp(84px, 8.8vw, 176px);
-    --t-title: clamp(68px, 6.7vw, 124px);
-    --t-step: clamp(36px, 3.05vw, 56px);
-    --t-say: clamp(28px, 2.45vw, 44px);
-    --t-action: clamp(22px, 1.7vw, 30px);
-    --t-body: clamp(18px, 1.4vw, 24px);
+    --t-poster: clamp(68px, 7.8 * var(--u), 176px);
+    --t-title: clamp(60px, 6.7 * var(--u), 124px);
+    --t-step: clamp(32px, 3.05 * var(--u), 56px);
+    --t-say: clamp(26px, 2.45 * var(--u), 44px);
+    --t-action: clamp(20px, 1.7 * var(--u), 30px);
+    --t-body: clamp(18px, 1.4 * var(--u), 24px);
   }
 }

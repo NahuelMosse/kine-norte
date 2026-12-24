@@ -180,53 +180,63 @@ html:not(.js) .wall picture:last-of-type { visibility: visible; }
   .promise p { color: var(--pine); font-size: var(--t-action); max-width: 21em; margin: 30px 0 34px; }
   .pull { min-height: clamp(72px, 5.4vw, 96px); padding-inline: 48px; }
 
-  .visit { display: grid; padding: clamp(130px, 11vw, 200px) var(--margin) clamp(80px, 6vw, 120px); }
-  .visit h2, .steps { grid-area: 1 / 1; }
-  .visit h2 { padding: 0; margin: 0; }
-  .steps { display: grid; grid-template-columns: 27fr 31fr 34fr; gap: clamp(24px, 2.8vw, 56px); align-items: end; }
-  .step:nth-of-type(n) { margin: 0; }
+  /* the heading and the three steps climb side by side, all in one screen */
+  .visit { display: grid; grid-template-columns: max-content 1fr; column-gap: clamp(32px, 3vw, 72px); align-items: end; min-height: min(100svh, 76vw); padding: clamp(32px, 6svh, 80px) var(--margin); }
+  .visit h2 { align-self: start; width: min-content; padding: 0; margin: 0; }
+  .visit h2 .up > span { display: block; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2vw, 44px); align-items: end; }
+  .step:nth-of-type(n) { --tall: 12svh; margin: 0; }
+  .step:nth-of-type(1) { --tall: 9svh; }
   .step:nth-of-type(n) figcaption { padding: 0; }
-  .step h3 { margin-top: 26px; }
-  .step { --tall: clamp(104px, 9.6vw, 180px); }
-  .step:nth-of-type(1) { --tall: clamp(74px, 6.8vw, 130px); }
-  .cat { right: 7%; }
+  .step:nth-of-type(2) { margin-bottom: 5svh; }
+  .step:nth-of-type(3) { margin-bottom: 10svh; }
+  .shot { aspect-ratio: auto; height: clamp(230px, 44svh, 700px); }
+  .shot img { object-position: 50% 0; }
+  .step h3 { margin: 20px 0 8px; }
   .step p { min-height: 5.8em; }
-  .step:nth-of-type(2) { margin-top: calc(var(--t-title) * 2 + 4vw); margin-bottom: 6vw; }
-  .step:nth-of-type(3) { margin-bottom: 18vw; }
+  .cat { right: 7%; }
 
   .back { display: grid; grid-template-columns: 1fr 1fr; min-height: min(100svh, 76vw); align-items: stretch; }
-  .words { position: relative; z-index: 2; padding: clamp(60px, 5vw, 120px) 0 clamp(48px, 4vw, 100px) var(--margin); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+  .words { position: relative; z-index: 2; padding: clamp(40px, 5 * var(--u), 120px) 0 clamp(36px, 4 * var(--u), 100px) var(--margin); display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
   .words label { pointer-events: auto; }
   .field { order: 2; height: auto; }
   .back h2 { font-size: var(--t-step); letter-spacing: -.02em; font-stretch: 88%; }
-  .sports { margin: var(--s4) 0; }
+  .sports { margin: clamp(12px, 2svh, 24px) 0; }
 
   .book { display: grid; grid-template-columns: 58fr 42fr; }
-  .pick { padding: clamp(100px, 8vw, 160px) clamp(40px, 5vw, 100px) clamp(90px, 7vw, 140px) var(--margin); }
-  .long { height: clamp(130px, 11vw, 210px); margin: clamp(56px, 5vw, 96px) 0 8px; }
-  .days { gap: 8px; margin-bottom: clamp(64px, 6vw, 110px); }
-  .days .mark { min-height: clamp(68px, 5.4vw, 98px); }
+  .pick { padding: clamp(44px, 5 * var(--u), 110px) clamp(40px, 5vw, 100px) clamp(44px, 5 * var(--u), 110px) var(--margin); }
+  .long { height: clamp(100px, 9.6 * var(--u), 210px); margin: clamp(24px, 3 * var(--u), 72px) 0 8px; }
+  .days { gap: 8px; margin-bottom: clamp(28px, 3 * var(--u), 72px); }
+  .days .mark { min-height: clamp(60px, 5.2 * var(--u), 98px); }
   .two .mark { font-size: var(--t-action); }
-  .pay { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s5); align-items: center; }
+  .pay { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2.2svh, 24px) var(--s5); align-items: center; }
   .pay h3 { margin: 0; grid-column: 1 / -1; }
   .two .mark { min-height: 68px; }
   .which label { padding: 0; display: flex; align-items: center; gap: 14px; }
   .which input { margin: 0; min-height: 60px; }
-  .note { padding: clamp(100px, 8vw, 160px) var(--margin) clamp(90px, 7vw, 140px) clamp(40px, 4.4vw, 90px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
+  .note { padding: clamp(44px, 5 * var(--u), 110px) var(--margin) clamp(44px, 5 * var(--u), 110px) clamp(40px, 4.4vw, 90px); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; }
   .say { min-height: 0; flex: 1; line-height: 1.28; }
 
-  .bring { display: grid; grid-template-columns: 43fr 57fr; padding-bottom: 0; }
+  .bring { display: grid; grid-template-columns: 34fr 66fr; grid-template-rows: auto minmax(200px, 1fr); min-height: min(100svh, 76vw); padding-bottom: 0; }
   .foot { aspect-ratio: auto; grid-row: 1 / 3; min-height: 0; position: relative; }
   .foot picture { position: absolute; inset: 0; }
-  .list { padding: clamp(100px, 9vw, 180px) var(--margin) clamp(70px, 6vw, 120px) clamp(48px, 6.6vw, 130px); }
-  .knee { margin-left: clamp(48px, 6.6vw, 130px); aspect-ratio: 2 / 1; }
+  .list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3 * var(--u), 72px) clamp(24px, 2.6vw, 64px); padding: clamp(44px, 5 * var(--u), 110px) var(--margin) clamp(32px, 3.4 * var(--u), 80px) clamp(40px, 4.4vw, 90px); }
+  .list h2 { grid-column: 1 / -1; margin: 0; }
+  .list div + div { margin: 0; }
+  .knee { position: relative; margin-left: clamp(40px, 4.4vw, 90px); aspect-ratio: auto; }
+  .knee picture { position: absolute; inset: 0; }
 
-  .end { padding-top: clamp(110px, 9vw, 180px); }
+  .end { padding-top: clamp(48px, 5.5 * var(--u), 120px); }
   .last { grid-template-columns: 1fr auto; align-items: center; }
-  .giant { margin-top: clamp(150px, 19vw, 400px); }
+  .giant { margin-top: clamp(80px, 9 * var(--u), 220px); }
 }
 
 @media (min-width: 1000px) and (max-width: 1279px) {
+  .visit { grid-template-columns: minmax(0, 1fr); row-gap: 15svh; }
+  .visit h2 { width: auto; }
+  .visit h2 .up { display: inline; }
+  .visit h2 .up > span { width: auto; display: inline; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .book { grid-template-columns: 63fr 37fr; }
   .days .mark { font-size: 16px; }
   .pay { grid-template-columns: 1fr; }
@@ -238,9 +248,9 @@ html:not(.js) .wall picture:last-of-type { visibility: visible; }
 /* the three photos start level and climb to their step */
 @supports (animation-timeline: view()) {
   @media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-    .step { --from: 0px; animation: step linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
-    .step:nth-of-type(2) { --from: 7vw; }
-    .step:nth-of-type(3) { --from: 14vw; }
+    .steps .step { --from: 0px; animation: step linear both; animation-timeline: view(); animation-range: entry 0% cover 48%; }
+    .steps .step:nth-of-type(2) { --from: 5svh; }
+    .steps .step:nth-of-type(3) { --from: 10svh; }
     .foot img, .knee img { animation: drift linear both; animation-timeline: view(); }
   }
 }
